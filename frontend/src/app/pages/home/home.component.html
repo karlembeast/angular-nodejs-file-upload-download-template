@@ -1,0 +1,29 @@
+<div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-10 w-full px-4">
+  <!-- Available Files Section -->
+  <div>
+    <div class="card bg-base-100 shadow-xl min-h-[200px]"> 
+      <div class="card-body">
+        <h2 class="card-title text-2xl">📂 Available Files</h2>
+        <div class="space-y-3 mt-4">
+          <div class="flex items-center justify-between bg-base-200 rounded-lg p-3" *ngFor="let file of fileList">
+            <span class="truncate max-w-[70%]">{{ file }}</span>
+            <button class="btn btn-sm btn-primary" (click)="download(file)">Download</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Section -->
+  <div>
+    <div class="card bg-base-100 shadow-xl">
+      <div class="card-body">
+        <h2 class="card-title text-2xl">📤 Upload Files</h2>
+        <div class="form-control w-full mt-4">
+          <input type="file" class="file-input file-input-bordered file-input-primary w-full" (change)="onFileSelected($event)" />
+          <button class="btn btn-primary mt-4 w-full" (click)="upload()">Upload</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
